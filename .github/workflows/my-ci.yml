@@ -1,1 +1,9 @@
+name: My CI
+on:
+  workflow_dispatch:      # lets you run it manually from the Actions tab
+  push:
+    branches: [main]
 
+jobs:
+  build:
+    uses: leventeren-deop/platform-automation/.github/workflows/wcs-java-ci.yml@v1
