@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal Apache Ant build for the platform-automation demo.
+
+  It mimics the shape of the real csnx build just enough to exercise the CI:
+  a `war` target that emits a WAR into deploys/. The central reusable workflow
+  runs:  ant -buildfile build.xml -Dpropertyfile=docker.properties war
+  (-Dpropertyfile is just passed through as a property; this build ignores it.)
+-->
+<project name="platform-demo-app" default="war" basedir=".">
+
+  <property name="deploys.dir" value="deploys" />
+
+  <target name="init">
+    <mkdir dir="${deploys.dir}" />
+  </target>
+
+  <target name="war" depends="init" description="Package the demo web app as a WAR">
+    <war destfile="${deploys.dir}/demo.war" webxml="web/WEB-INF/web.xml">
+      <fileset dir="web">
+        <exclude name="WEB-INF/web.xml" />
+      </fileset>
+    </war>
+    <echo message="Built ${deploys.dir}/demo.war" />
+  </target>
+
+</project>

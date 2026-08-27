@@ -1,0 +1,23 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# The ENTIRE pipeline for this app — a thin CALLER.
+#
+# It contains no build steps. It just `uses:` the central WCS-style wrapper,
+# which bakes the conventions (JDK 8, `ant ... war`, upload deploys/ as `drop`).
+# The wrapper in turn calls the generic reusable-ant.yml core. Three tiers, and
+# this file — the app repo — is the thin top.
+# ──────────────────────────────────────────────────────────────────────────────
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: leventeren-deop/platform-automation/.github/workflows/wcs-java-ci.yml@v1
+    # No `with:` needed — every input has a sensible WCS default:
+    #   ant-target: war · property-file: docker.properties · java: 8
+    #   artifact-path: deploys · artifact-name: drop
