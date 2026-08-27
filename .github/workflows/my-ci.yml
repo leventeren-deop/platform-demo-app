@@ -7,3 +7,5 @@ on:
 jobs:
   build:
     uses: leventeren-deop/platform-automation/.github/workflows/wcs-java-ci.yml@v1
+    with:
+      artifact-name: my-custom-drop
